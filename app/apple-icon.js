@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { ogFonts } from '@/lib/ogFont';
 
 // Home-screen icon for iOS, which does not accept the SVG favicon. Generated
 // rather than committed as a binary, so the palette lives in code and there
@@ -6,7 +7,7 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 180, height: 180 };
 export const contentType = 'image/png';
 
-export default function AppleIcon() {
+export default async function AppleIcon() {
   return new ImageResponse(
     (
       <div
@@ -27,6 +28,6 @@ export default function AppleIcon() {
         X
       </div>
     ),
-    size
+    { ...size, fonts: await ogFonts() }
   );
 }
