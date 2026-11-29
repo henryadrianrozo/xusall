@@ -111,7 +111,7 @@ word is already disciplined; muting that word too is belt and braces.
 design system documents the one rule that comes with it: when a fill gets this
 saturated, the text on top has to be pure white or near-black, whichever
 actually measures, never a tint of the fill. See
-`~/projects/xuspomodoro/DESIGN_SYSTEM.md`.
+`~/Developer/henryadrianrozo/xuspomodoro/DESIGN_SYSTEM.md`.
 
 ---
 
