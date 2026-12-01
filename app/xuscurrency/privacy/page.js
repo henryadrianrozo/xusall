@@ -1,8 +1,9 @@
 import { CONTACT_EMAIL } from '@/lib/site';
 
-// The XUsCurrency privacy policy. This is the URL registered on the Play
-// Console listing and linked from the app's Settings screen, so the path is
-// load-bearing: do not rename or move it without updating both.
+// The XUsCurrency privacy policy, covering both the Android and iPhone apps.
+// This is the URL registered on the Play Console and App Store listings and
+// linked from each app's Settings screen, so the path is load-bearing: do not
+// rename or move it without updating all of them.
 //
 // It lived on the personal portfolio until now, which meant tapping Privacy
 // Policy in the app landed you on somebody's resume. It belongs with the
@@ -40,10 +41,11 @@ export default function XUsCurrencyPrivacy() {
       <section className="policy-hero">
         <span className="eyebrow">XUsCurrency</span>
         <h1 className="policy-title">Privacy Policy</h1>
-        <p className="policy-updated">Last updated: July 2026</p>
+        <p className="policy-updated">Last updated: December 2026</p>
         <p className="policy-lead">
           XUsCurrency is designed to be simple, private, and transparent. This app does not
           require an account, does not contain advertising, and does not use behavioral tracking.
+          This policy covers XUsCurrency for Android and for iPhone.
         </p>
       </section>
 
@@ -84,8 +86,13 @@ export default function XUsCurrencyPrivacy() {
             ]}
           />
           <p>
-            This information remains on your device and is not transmitted to XUsCurrency or any
+            This information is stored on your device and is not transmitted to XUsCurrency or any
             company-controlled server.
+          </p>
+          <p>
+            If you have your device&rsquo;s own backup service turned on (such as Google backup or
+            iCloud Backup), it may include some of this app data. That copy belongs to your
+            account, and XUsAll cannot access it.
           </p>
         </section>
 
@@ -110,8 +117,13 @@ export default function XUsCurrencyPrivacy() {
           <h2>Notifications</h2>
           <p>XUsCurrency can generate local notifications for currency alerts that you configure.</p>
           <p>
-            Notifications are generated entirely on your device using Android&rsquo;s background
-            scheduling system. They are not push notifications and do not require a server.
+            Notifications are generated entirely on your device. They are not push notifications
+            and do not require a server. The app asks for your permission first, and you can turn
+            notifications off at any time in your device settings.
+          </p>
+          <p>
+            Rates are checked using the background scheduling your device provides. On iPhone,
+            iOS decides when background checks run, and the app also checks whenever you open it.
           </p>
         </section>
 
@@ -138,10 +150,14 @@ export default function XUsCurrencyPrivacy() {
 
         <section className="policy-section">
           <h2>Third-Party Services</h2>
-          <p>The app relies on the following third-party technologies to function:</p>
+          <p>
+            Both apps get exchange rates from fawazahmed0/currency-api, delivered through the
+            jsDelivr content network, with a Cloudflare Pages copy as a backup.
+          </p>
+          <p>The iPhone app contains no third-party code and uses only Apple&rsquo;s frameworks.</p>
+          <p>The Android app also relies on the following technologies to function:</p>
           <List
             items={[
-              'fawazahmed0/currency-api (exchange-rate data)',
               'Retrofit',
               'Gson',
               'Jetpack DataStore',
@@ -155,8 +171,8 @@ export default function XUsCurrencyPrivacy() {
         <section className="policy-section">
           <h2>Donations</h2>
           <p>
-            XUsCurrency includes an optional link to Ko-fi for users who wish to support
-            development.
+            The Android app includes an optional link to Ko-fi for users who wish to support
+            development. The iPhone app has no donation link and no purchases.
           </p>
           <p>
             Any interaction with Ko-fi occurs directly between you and Ko-fi. XUsCurrency does not
@@ -176,11 +192,11 @@ export default function XUsCurrencyPrivacy() {
 
         <section className="policy-section">
           <h2>Data Retention</h2>
-          <p>All app data is stored locally on your device. Data remains available until:</p>
+          <p>App data is stored locally on your device. Data remains available until:</p>
           <List
             items={[
               'You delete it within the app',
-              "You clear the app's storage",
+              "You clear the app's storage (Android)",
               'You uninstall the app'
             ]}
           />
