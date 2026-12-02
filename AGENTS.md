@@ -26,10 +26,10 @@ that way and for the standard attribution every child product should use.
 This site is the front door to the family: it sends people to the actual
 products and explains, in one place, why they exist and how they're built.
 
-**The family is eight products.** Seven are on the site today:
-XUsDemocracy, XUsNotes, XUsPomodoro, XUsCalendar, XUsCurrency, XUsContacts
-(as an in-development card) and XUsMemories. Only XUsPhotos is missing, and
-it stays off until it is something a visitor can actually get.
+**The family is nine products.** Eight are on the site today:
+XUsDemocracy, XUsNotes, XUsPomodoro, XUsCalendar, XUsCurrency, XUsMemories,
+and the in-development cards XUsContacts and XUsMusic. Only XUsPhotos is
+missing, and it stays off until it is something a visitor can actually get.
 
 ## Where the design comes from
 
@@ -53,6 +53,8 @@ update it, not the handoff, as the system evolves.
 | `memories.xusall.com` | **The official XUsMemories page** (`app/xusmemories/page.js`), same host-rewrite pattern; `/privacy` there serves the privacy policy. `www.xusall.com/xusmemories` redirects to the subdomain. Carries MobileApplication JSON-LD and the Smart App Banner so name searches land here and on the App Store. |
 | `/xusmemories/privacy` | XUsMemories privacy policy; the URL on its App Store listing and in the app's About screen, so do not move it. |
 | `/xuscontacts/privacy` | XUsContacts privacy policy; the URL on its App Store listing, so do not move it. |
+| `/xusmusic` | **The official XUsMusic page** (`app/xusmusic/page.js`) and the Support URL on its App Store listing, so it carries the Spotify export how-to, FAQ and contact. Served on www for now (`MUSIC_URL` in `lib/site.js`); to move it to music.xusall.com, add that domain to the Vercel project, then follow the XUsMemories pattern (rewrite, redirect, `MUSIC_URL`). The app links this address too (`XUsMusic/App/AppLinks.swift`), and www keeps working after a move because of the redirect. |
+| `/xusmusic/privacy` | XUsMusic privacy policy; the URL in the app's Settings and for its App Store listing, so do not move it. |
 
 ## Conventions
 
