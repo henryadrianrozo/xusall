@@ -63,7 +63,7 @@ exactly this, in the footer or an about screen:
 This replaces the five phrasings currently in the wild: "Free software for
 everyone, built for people instead of profit", "Free software, given away,
 built for people instead of profit", "part of XUsAll", "Part of [XUsAll]" and
-"Brought to you by XUsAll". The rollout across the eight products is pending.
+"Brought to you by XUsAll". The rollout across the nine products is pending.
 
 ---
 
