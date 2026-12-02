@@ -1,7 +1,7 @@
 # XUsAll project brain
 
 <!-- STATUS:BEGIN -->
-**Updated:** 2026-12-02 · `0909540`  
+**Updated:** 2026-12-02 · `0a4b539`  
 **State:** Live at www.xusall.com. The front door for the XUs family. Next.js 16, static, no database. Product pages live on subdomains by host rewrite: contacts.xusall.com (XUsContacts) and memories.xusall.com (XUsMemories, with its App Store link, app JSON-LD and Smart App Banner). Eight of the nine products now have a card: XUsDemocracy, XUsNotes, XUsPomodoro, XUsCalendar, XUsCurrency, XUsMemories, and XUsContacts and XUsMusic (both in development). XUsMusic's page and privacy policy are on www (/xusmusic, /xusmusic/privacy) for its App Store submission.  
 **Last shipped:** XUsResidency's page and privacy policy on www (/xusresidency, /xusresidency/privacy) for its App Store submission, with no home-page card because it is paid. Before that, XUsMusic's privacy policy, product and support page.  
 **Missing:** A public business phone line (Next moves 0, blocks the Apple EU trader declaration). A search-indexing check across every site, not just this one (Next moves 3; Adrian thinks none of his sites are showing up properly in Google). XUsPhotos has no card, deliberately: it is TestFlight only and has no privacy or support URL yet. The brand line is still said several ways across the family.  
