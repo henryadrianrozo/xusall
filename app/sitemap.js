@@ -32,6 +32,13 @@ export default function sitemap() {
       changeFrequency: 'yearly',
       priority: 0.3
     },
+    { url: `${SITE_URL}/xusresidency`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    {
+      url: `${SITE_URL}/xusresidency/privacy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.3
+    },
     {
       url: `${SITE_URL}/xuscontacts/privacy`,
       lastModified: now,

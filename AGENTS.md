@@ -3,9 +3,9 @@
 <!-- STATUS:BEGIN -->
 **Updated:** 2026-12-02 · `0909540`  
 **State:** Live at www.xusall.com. The front door for the XUs family. Next.js 16, static, no database. Product pages live on subdomains by host rewrite: contacts.xusall.com (XUsContacts) and memories.xusall.com (XUsMemories, with its App Store link, app JSON-LD and Smart App Banner). Eight of the nine products now have a card: XUsDemocracy, XUsNotes, XUsPomodoro, XUsCalendar, XUsCurrency, XUsMemories, and XUsContacts and XUsMusic (both in development). XUsMusic's page and privacy policy are on www (/xusmusic, /xusmusic/privacy) for its App Store submission.  
-**Last shipped:** XUsMusic's privacy policy, product and support page (with screenshots) and an in-development card. Before that, the XUsCurrency privacy policy was extended to cover the iPhone app.  
+**Last shipped:** XUsResidency's page and privacy policy on www (/xusresidency, /xusresidency/privacy) for its App Store submission, with no home-page card because it is paid. Before that, XUsMusic's privacy policy, product and support page.  
 **Missing:** A public business phone line (Next moves 0, blocks the Apple EU trader declaration). A search-indexing check across every site, not just this one (Next moves 3; Adrian thinks none of his sites are showing up properly in Google). XUsPhotos has no card, deliberately: it is TestFlight only and has no privacy or support URL yet. The brand line is still said several ways across the family.  
-**Next:** Fill in PRODUCT_URLS.music when XUsMusic is approved, and optionally move its page to music.xusall.com (needs the domain added in Vercel first). Once memories.xusall.com resolves, submit it in Google Search Console. Fill in PRODUCT_URLS.contacts when XUsContacts is approved. Give XUsPhotos a card when it is available to someone other than Adrian.
+**Next:** Decide whether XUsResidency (paid) gets a card and how the "All free" line changes. Fill in PRODUCT_URLS.music when XUsMusic is approved, and optionally move its page to music.xusall.com (needs the domain added in Vercel first). Once memories.xusall.com resolves, submit it in Google Search Console. Fill in PRODUCT_URLS.contacts when XUsContacts is approved. Give XUsPhotos a card when it is available to someone other than Adrian.
 <!-- STATUS:END -->
 
 Read this first. XUsAll is the parent brand and home page for the XUs*
@@ -55,6 +55,8 @@ update it, not the handoff, as the system evolves.
 | `/xuscontacts/privacy` | XUsContacts privacy policy; the URL on its App Store listing, so do not move it. |
 | `/xusmusic` | **The official XUsMusic page** (`app/xusmusic/page.js`) and the Support URL on its App Store listing, so it carries the Spotify export how-to, FAQ and contact. Served on www for now (`MUSIC_URL` in `lib/site.js`); to move it to music.xusall.com, add that domain to the Vercel project, then follow the XUsMemories pattern (rewrite, redirect, `MUSIC_URL`). The app links this address too (`XUsMusic/App/AppLinks.swift`), and www keeps working after a move because of the redirect. |
 | `/xusmusic/privacy` | XUsMusic privacy policy; the URL in the app's Settings and for its App Store listing, so do not move it. |
+| `/xusresidency` | **The official XUsResidency page** (`app/xusresidency/page.js`) and the Support URL on its App Store listing. XUsResidency is the family's one paid app ($9.99 a year after a 2-week trial), so it deliberately has no card on the home page, which says "All free", until Adrian settles how a paid app fits the brand line. Fill in `APP_STORE_URL` in the page at release. |
+| `/xusresidency/privacy` | XUsResidency privacy policy; linked from the app's subscription screen and Settings and registered on its App Store listing, so do not move it. |
 
 ## Conventions
 
