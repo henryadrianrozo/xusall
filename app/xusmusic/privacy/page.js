@@ -81,6 +81,7 @@ export default function XUsMusicPrivacy() {
               'Your saved songs, albums, and followed artists',
               'Your playlists and the songs in them',
               'The date items were added, where the export includes it',
+              'Your listening history (what you played and when), if the export includes it',
               'Your Spotify username, used only to keep libraries from different accounts apart'
             ]}
           />
@@ -98,6 +99,8 @@ export default function XUsMusicPrivacy() {
             items={[
               'Dated snapshots of your library and playlists, as you imported them',
               'Your decisions about items that went missing (keep, removed, or ignore)',
+              'Listening statistics worked out from your history, and any songs or artists you hide from them',
+              'Album covers, if you turn them on (kept in a cache that can be cleared and fetched again)',
               'App preferences'
             ]}
           />
@@ -129,6 +132,19 @@ export default function XUsMusicPrivacy() {
         </section>
 
         <section className="policy-section">
+          <h2>Album Covers (Optional)</h2>
+          <p>
+            Album covers are off until you turn them on in Settings. When they are on, XUsMusic
+            looks each album up by sending its album and artist name to MusicBrainz, an open music
+            database, and downloads the picture from the Cover Art Archive. Nothing else is sent:
+            no account, username, listening history, or device identifier. Like any website, those
+            services can see your device&rsquo;s IP address when the request arrives. Their own
+            privacy policies apply to those requests (metabrainz.org/privacy). Turn covers off at
+            any time and no further lookups are made.
+          </p>
+        </section>
+
+        <section className="policy-section">
           <h2>Analytics and Tracking</h2>
           <p>XUsMusic does not use:</p>
           <List
@@ -141,7 +157,10 @@ export default function XUsMusicPrivacy() {
               'Crash-reporting services'
             ]}
           />
-          <p>No information about your music or your use of the app is sent to anyone.</p>
+          <p>
+            No information about your music or your use of the app is sent to XUsAll or to
+            anyone else, apart from the optional album cover lookups described above.
+          </p>
         </section>
 
         <section className="policy-section">
