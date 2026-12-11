@@ -118,8 +118,16 @@ export default function XUsTravelPrivacy() {
         <section className="policy-section">
           <h2>Flights</h2>
           <p>
-            Airports and airlines are built into the app, so adding a flight sends nothing
+            Airports and airlines are built into the app, so adding a flight by hand sends nothing
             anywhere. Distances are worked out on the device.
+          </p>
+          <p>
+            If you add a flight by its number, the app sends that flight number and date, such as
+            NK317 on December 20, to XUsAll&rsquo;s server at xusall.com, which asks a flight-data
+            service (AeroDataBox) for the route, times, terminals and gates and passes the answer
+            back. Nothing else is sent: no name, account, device ID or location. XUsAll does not
+            log or keep these lookups. AeroDataBox sees the request as coming from XUsAll&rsquo;s
+            server, not from you.
           </p>
           <p>
             To show airport delays and weather on the day of a flight, the app asks the Federal

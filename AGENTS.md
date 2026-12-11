@@ -3,9 +3,9 @@
 <!-- STATUS:BEGIN -->
 **Updated:** 2026-12-11  
 **State:** Live at www.xusall.com. The front door for the XUs family. Next.js 16, static, no database. Product pages live on subdomains by host rewrite: contacts.xusall.com (XUsContacts) and memories.xusall.com (XUsMemories, with its App Store link, app JSON-LD and Smart App Banner). Eight of the nine products now have a card: XUsDemocracy, XUsNotes, XUsPomodoro, XUsCalendar, XUsCurrency, XUsMemories, and XUsContacts and XUsMusic (both in development). XUsMusic's page and privacy policy are on www (/xusmusic, /xusmusic/privacy) for its App Store submission.  
-**Last shipped:** XUsResidency renamed XUsTravel: new page and privacy policy at /xustravel and /xustravel/privacy (flights, free + Pro), new screenshots, and permanent redirects from the /xusresidency addresses. Before that, XUsMusic's privacy policy, product and support page.  
+**Last shipped:** `/api/flight`, the flight-number lookup for XUsTravel 1.1 (waits for an AeroDataBox key in Vercel), and the XUsTravel privacy policy explains it. Before that, XUsResidency renamed XUsTravel: new page and privacy policy at /xustravel and /xustravel/privacy (flights, free + Pro), new screenshots, and permanent redirects from the /xusresidency addresses. Before that, XUsMusic's privacy policy, product and support page.  
 **Missing:** A public business phone line (Next moves 0, blocks the Apple EU trader declaration). A search-indexing check across every site, not just this one (Next moves 3; Adrian thinks none of his sites are showing up properly in Google). XUsPhotos has no card, deliberately: it is TestFlight only and has no privacy or support URL yet. The brand line is still said several ways across the family.  
-**Next:** Decide whether XUsTravel (free with a paid Pro tier) gets a card and how the "All free" line changes. Fill in PRODUCT_URLS.music when XUsMusic is approved, and optionally move its page to music.xusall.com (needs the domain added in Vercel first). Once memories.xusall.com resolves, submit it in Google Search Console. Fill in PRODUCT_URLS.contacts when XUsContacts is approved. Give XUsPhotos a card when it is available to someone other than Adrian.
+**Next:** Add the AeroDataBox key to Vercel when Adrian has the account. Decide whether XUsTravel (free with a paid Pro tier) gets a card and how the "All free" line changes. Fill in PRODUCT_URLS.music when XUsMusic is approved, and optionally move its page to music.xusall.com (needs the domain added in Vercel first). Once memories.xusall.com resolves, submit it in Google Search Console. Fill in PRODUCT_URLS.contacts when XUsContacts is approved. Give XUsPhotos a card when it is available to someone other than Adrian.
 <!-- STATUS:END -->
 
 Read this first. XUsAll is the parent brand and home page for the XUs*
@@ -56,6 +56,7 @@ update it, not the handoff, as the system evolves.
 | `/xusmusic` | **The official XUsMusic page** (`app/xusmusic/page.js`) and the Support URL on its App Store listing, so it carries the Spotify export how-to, FAQ and contact. Served on www for now (`MUSIC_URL` in `lib/site.js`); to move it to music.xusall.com, add that domain to the Vercel project, then follow the XUsMemories pattern (rewrite, redirect, `MUSIC_URL`). The app links this address too (`XUsMusic/App/AppLinks.swift`), and www keeps working after a move because of the redirect. |
 | `/xusmusic/privacy` | XUsMusic privacy policy; the URL in the app's Settings and for its App Store listing, so do not move it. |
 | `/xustravel` | **The official XUsTravel page** (`app/xustravel/page.js`) and the Support URL on its App Store listing. XUsTravel (called XUsResidency until 2026-12-11) is free to download with an optional XUsTravel Pro subscription ($19.99 a year after a 2-week trial). It has no card on the home page yet, which says "All free", until Adrian settles how an app with a paid tier fits the brand line. Fill in `APP_STORE_URL` in the page at release. `/xusresidency` redirects here permanently (`next.config.mjs`). |
+| `/api/flight` | XUsTravel's flight-number lookup (`app/api/flight/route.js`, XUsTravel 1.1): `?number=NK317&date=2026-12-20` returns the route, local times, terminals and gates from AeroDataBox, reshaped so the app doesn't depend on the provider. The only server code on the site. Needs `AERODATABOX_API_MARKET_KEY` or `AERODATABOX_RAPIDAPI_KEY` in Vercel; without one it answers 503 and the app falls back to manual entry. Cached 30 minutes, nothing logged. |
 | `/xustravel/privacy` | XUsTravel privacy policy; linked from the app's subscription screen and Settings and registered on its App Store listing, so do not move it. `/xusresidency/privacy` redirects here permanently. |
 
 ## Conventions
@@ -136,6 +137,7 @@ update it, not the handoff, as the system evolves.
 | `NEXT_PUBLIC_SITE_HOST` | Optional | Overrides the canonical host. Defaults to `www.xusall.com`. |
 | `GOOGLE_SITE_VERIFICATION` | Optional | Emits the Search Console meta tag. |
 | `BING_SITE_VERIFICATION` | Optional | Emits the `msvalidate.01` meta tag for Bing Webmaster Tools. |
+| `AERODATABOX_API_MARKET_KEY` or `AERODATABOX_RAPIDAPI_KEY` | For XUsTravel 1.1 | The key `/api/flight` uses. Adrian creates the account; never commit it. |
 
 ## Local development
 
