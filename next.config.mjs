@@ -19,6 +19,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // XUsResidency was renamed XUsTravel (2026-12-11). The old addresses are
+      // on the 1.0 listing draft and in older builds, so they keep working.
+      { source: '/xusresidency', destination: '/xustravel', permanent: true },
+      { source: '/xusresidency/privacy', destination: '/xustravel/privacy', permanent: true },
       {
         source: '/xuscontacts',
         missing: [{ type: 'host', value: CONTACTS_HOST }],
