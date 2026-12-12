@@ -24,7 +24,8 @@ export const metadata = {
   twitter: {
     title: 'XUsContacts | XUsAll',
     description: DESCRIPTION
-  }
+  },
+  itunes: { appId: '6807990348' }
 };
 
 const FEATURES = [

@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, MUSIC_URL, SITE_URL } from '@/lib/site';
 // export, and how to reach us. Served at www.xusall.com/xusmusic until
 // music.xusall.com is added to the Vercel project; see next.config.mjs.
 const DESCRIPTION =
-  'XUsMusic is a free app for iPhone, iPad and Mac that keeps a private, dated record of your music library. Import your Spotify data export, see what went missing, and keep it. No account, no ads, no tracking.';
+  'XUsMusic is a free app for iPhone and iPad that keeps a private, dated record of your music library. Import your Spotify data export, see what went missing, and keep it. No account, no ads, no tracking.';
 
 export const metadata = {
   title: 'XUsMusic: a private record of your music library',
@@ -21,7 +21,8 @@ export const metadata = {
   twitter: {
     title: 'XUsMusic | XUsAll',
     description: DESCRIPTION
-  }
+  },
+  itunes: { appId: '6842040848' }
 };
 
 const appSchema = {
@@ -31,7 +32,9 @@ const appSchema = {
   alternateName: 'XUs Music',
   description: DESCRIPTION,
   url: MUSIC_URL,
-  operatingSystem: 'iOS, iPadOS, macOS',
+  operatingSystem: 'iOS, iPadOS',
+  installUrl: PRODUCT_URLS.music,
+  sameAs: [PRODUCT_URLS.music],
   applicationCategory: 'MusicApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   publisher: { '@id': `${SITE_URL}/#organization` }
@@ -81,7 +84,7 @@ export default function XUsMusicPage() {
     <div className="page-shell">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <section className="policy-hero app-hero">
-        <span className="eyebrow">iPhone, iPad and Mac app</span>
+        <span className="eyebrow">iPhone and iPad app</span>
         <h1 className="policy-title">
           <span style={{ color: 'var(--spectrum-yellow)' }}>X</span>Us
           <span style={{ color: 'var(--spectrum-violet)' }}>Music</span>
