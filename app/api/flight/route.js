@@ -1,3 +1,8 @@
+// PARKED (2026-12-11): XUsTravel 1.1 does not call this. Adrian chose the
+// free flow (the app opens Google's flight status instead). Keep it for paid
+// autofill later; before switching it on, add a key, point the app at it and
+// put the lookup back in the XUsTravel privacy policy.
+//
 // Flight lookup for XUsTravel: a flight number and a date in, the route,
 // local times, terminals and gates out. The app calls this instead of the
 // data provider so the provider's key never ships inside the app, and so the
